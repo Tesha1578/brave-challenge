@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+raw/
+*.mp4
+final_sheet.png

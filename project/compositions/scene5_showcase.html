@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+    }
+    .panel-box {
+      position: absolute;
+      right: 96px;
+      top: 105px;
+      width: 820px;
+      padding: 36px;
+      border-radius: 24px;
+      background: rgba(17, 18, 22, 0.94);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #818cf8;
+      text-transform: uppercase;
+    }
+    .title {
+      margin-top: 10px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 44px;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+    .title em {
+      font-style: normal;
+      color: #ff5a1f;
+    }
+    /* Podcast Invitation Card */
+    .meet-card {
+      margin-top: 22px;
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .meet-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .meet-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 90, 31, 0.18);
+      border: 1px solid rgba(255, 90, 31, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ff8a5b;
+    }
+    .meet-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+    .meet-desc {
+      margin-top: 18px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #d1d5db;
+      line-height: 1.4;
+    }
+    .wave-bars {
+      margin-top: 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wbar {
+      flex: 1;
+      height: 44px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff5a1f 0%, #6366f1 100%);
+      transform-origin: center;
+    }
+
+    /* AXOWEB Services UI Grid */
+    .svc-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .svc-card {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .svc-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #818cf8;
+      letter-spacing: 0.08em;
+    }
+    .svc-name {
+      margin-top: 8px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 24px;
+      color: #ffffff;
+    }
+    .svc-ui {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(7, 7, 9, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #c7d2fe;
+      line-height: 1.45;
+    }
+  </style>
+  <div id="root" data-composition-id="scene5_showcase" data-width="1920" data-height="1080">
+    <!-- Part A: Podcast Invitation (0.0s - 7.3s local) -->
+    <div id="pod-wrap" class="clip" data-start="0" data-duration="7.3" data-layout-allow-overlap>
+      <div id="pod-panel" class="panel-box">
+        <div class="kicker">BRAVE PODCAST SESSION</div>
+        <div class="title">30–40 MIN <em>INDUSTRY PODCAST</em></div>
+        <div class="meet-card">
+          <div class="meet-row">
+            <div class="meet-pill">GOOGLE MEET LIVE</div>
+            <div class="meet-time">BEYOND CLASSROOMS</div>
+          </div>
+          <div class="meet-desc">
+            Knowledgeable &amp; practical insights directly from industry founders for NIAT | AMET University students.
+          </div>
+          <div class="wave-bars">
+            <div class="wbar" id="wb1"></div>
+            <div class="wbar" id="wb2"></div>
+            <div class="wbar" id="wb3"></div>
+            <div class="wbar" id="wb4"></div>
+            <div class="wbar" id="wb5"></div>
+            <div class="wbar" id="wb6"></div>
+            <div class="wbar" id="wb7"></div>
+            <div class="wbar" id="wb8"></div>
+            <div class="wbar" id="wb9"></div>
+            <div class="wbar" id="wb10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: AXOWEB Capabilities UI Showcase (7.3s - 14.6s local) -->
+    <div id="svc-wrap" class="clip" data-start="7.3" data-duration="7.3" data-layout-allow-overlap>
+      <div id="svc-panel" class="panel-box">
+        <div class="kicker">BUILT BY AXOWEB TECHNOLOGIES</div>
+        <div class="title">OUR <em>CAPABILITIES</em></div>
+        <div class="svc-grid">
+          <div id="sc-1" class="svc-card">
+            <div class="svc-tag">01 • AI &amp; AGENTS</div>
+            <div class="svc-name">AI Development &amp; Automation</div>
+            <div class="svc-ui">agent.run(&quot;workflow&quot;) → 99.4% auto</div>
+          </div>
+          <div id="sc-2" class="svc-card">
+            <div class="svc-tag">02 • FULL-STACK WEB</div>
+            <div class="svc-name">Website &amp; Software Dev</div>
+            <div class="svc-ui">&lt;App route=&quot;/prod&quot; status=&quot;200&quot; /&gt;</div>
+          </div>
+          <div id="sc-3" class="svc-card">
+            <div class="svc-tag">03 • MOBILE &amp; PRODUCT</div>
+            <div class="svc-name">Mobile Apps &amp; Engineering</div>
+            <div class="svc-ui">iOS • Android • Cross-Platform</div>
+          </div>
+          <div id="sc-4" class="svc-card">
+            <div class="svc-tag">04 • DESIGN SYSTEMS</div>
+            <div class="svc-name">UI/UX &amp; Business Solutions</div>
+            <div class="svc-ui">Wireframes → Prototypes → Scale</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Part A
+    tl.fromTo("#pod-panel", { opacity: 0, x: 64 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.05);
+    const heights = [0.35, 0.75, 0.5, 0.95, 0.6, 0.85, 0.4, 0.9, 0.55, 0.7];
+    for (let i = 1; i <= 10; i++) {
+      const h = heights[i - 1];
+      tl.fromTo(`#wb${i}`, { scaleY: 0.2 }, { scaleY: h, duration: 0.45, ease: "sine.inOut" }, 0.4 + i * 0.06);
+      tl.to(`#wb${i}`, { scaleY: Math.max(0.25, 1.1 - h), duration: 0.55, ease: "sine.inOut" }, 1.6 + i * 0.05);
+      tl.to(`#wb${i}`, { scaleY: h, duration: 0.55, ease: "sine.inOut" }, 2.8 + i * 0.05);
+      tl.to(`#wb${i}`, { scaleY: 0.35, duration: 0.55, ease: "sine.inOut" }, 4.2 + i * 0.05);
+    }
+    tl.to("#pod-panel", { opacity: 0, x: 48, duration: 0.25, ease: "power3.in" }, 6.95);
+
+    // Part B
+    tl.fromTo("#svc-panel", { opacity: 0, x: 64 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 7.35);
+    tl.fromTo("#sc-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 7.55);
+    tl.fromTo("#sc-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 7.72);
+    tl.fromTo("#sc-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 7.89);
+    tl.fromTo("#sc-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 8.06);
+    tl.to("#svc-panel", { opacity: 0, x: 48, duration: 0.28, ease: "power3.in" }, 14.25);
+
+    window.__timelines["scene5_showcase"] = tl;
+  </script>
+</template>
+

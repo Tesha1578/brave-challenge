@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 70% 60%, rgba(255, 90, 31, 0.22) 0%, transparent 48%),
+        #070709;
+      font-family: 'Inter', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 44px 44px;
+    }
+    .center-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 160px;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #ff5a1f;
+      text-transform: uppercase;
+    }
+    .brand {
+      margin-top: 20px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 96px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .founders {
+      margin-top: 22px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #c7d2fe;
+    }
+    .services {
+      margin-top: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+    .fade-out {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="scene6_outro" data-width="1920" data-height="1080">
+    <div id="outro-wrap" class="clip" data-start="0" data-duration="3.65">
+      <div class="grid-bg"></div>
+      <div class="center-stage">
+        <div id="o-kick" class="kicker">DAY 01 COMPLETED • BRAVE SEASON 2</div>
+        <div id="o-brand" class="brand">AXOWEB TECHNOLOGIES</div>
+        <div id="o-founders" class="founders">A M TESHA  •  NAREN KARTHI  •  VISHAL RAJ</div>
+        <div id="o-svc" class="services">AI DEVELOPMENT  •  AUTOMATION  •  WEB  •  MOBILE  •  UI/UX  •  SOFTWARE</div>
+      </div>
+      <div id="o-fade" class="fade-out"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#o-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.08);
+    tl.fromTo("#o-brand", { opacity: 0, scale: 0.94, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.22);
+    tl.fromTo("#o-founders", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.55);
+    tl.fromTo("#o-svc", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.78);
+    tl.to("#o-fade", { opacity: 1, duration: 0.55, ease: "power2.inOut" }, 3.00);
+    window.__timelines["scene6_outro"] = tl;
+  </script>
+</template>

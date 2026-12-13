@@ -1,0 +1,204 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"brandName","type":"string","label":"Brand Name","default":"AXOWEB TECHNOLOGIES"},{"id":"accentColor","type":"color","label":"BRAVE Accent","default":"#ff5a1f"},{"id":"indigoAccent","type":"color","label":"AXOWEB Accent","default":"#6366f1"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #070709;
+        --ink: #ffffff;
+        --accent: #ff5a1f;
+        --indigo: #6366f1;
+        --font-display: 'Archivo Black', sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #footage-vid {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        background: #000000;
+      }
+      #vignette-layer {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(7, 7, 9, 0.12) 0%, rgba(7, 7, 9, 0.05) 42%, rgba(7, 7, 9, 0.48) 65%, rgba(7, 7, 9, 0.72) 100%),
+          linear-gradient(180deg, rgba(7, 7, 9, 0.18) 0%, transparent 22%, transparent 72%, rgba(7, 7, 9, 0.78) 100%);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="80.0"
+      data-width="1920"
+      data-height="1080"
+      data-fps="60"
+    >
+      <!-- Track 0: Original 16:9 60fps Talking-Head Footage (full dialogue preserved) -->
+      <video
+        id="footage-vid"
+        class="clip"
+        data-start="2.8"
+        data-duration="73.55"
+        data-track-index="0"
+        data-has-audio="true"
+        playsinline
+        src="assets/footage/speaker_1080p.mp4"
+        style="z-index: 1;"
+      ></video>
+
+      <!-- Subtle gradient scrim for right-side overlays & bottom captions -->
+      <div
+        id="vignette-layer"
+        class="clip"
+        data-start="2.8"
+        data-duration="73.55"
+        data-track-index="1"
+        data-layout-ignore
+        style="z-index: 2;"
+      ></div>
+
+      <!-- Track 2: Full-frame Opening & Closing Scenes -->
+      <div
+        id="scene1_intro"
+        data-composition-id="scene1_intro"
+        data-composition-src="compositions/scene1_intro.html"
+        data-start="0"
+        data-duration="2.8"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 20;"
+      ></div>
+
+      <div
+        id="scene6_outro"
+        data-composition-id="scene6_outro"
+        data-composition-src="compositions/scene6_outro.html"
+        data-start="76.35"
+        data-duration="3.65"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 20;"
+      ></div>
+
+      <!-- Track 3: Right-side & Lower-Third Editorial Overlays (non-overlapping) -->
+      <div
+        id="scene2_team"
+        data-composition-id="scene2_team"
+        data-composition-src="compositions/scene2_team.html"
+        data-start="2.8"
+        data-duration="8.4"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+
+      <div
+        id="scene3_brave"
+        data-composition-id="scene3_brave"
+        data-composition-src="compositions/scene3_brave.html"
+        data-start="11.2"
+        data-duration="12.4"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+
+      <div
+        id="scene4_guests"
+        data-composition-id="scene4_guests"
+        data-composition-src="compositions/scene4_guests.html"
+        data-start="23.6"
+        data-duration="12.6"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+
+      <div
+        id="scene5_showcase"
+        data-composition-id="scene5_showcase"
+        data-composition-src="compositions/scene5_showcase.html"
+        data-start="36.2"
+        data-duration="14.6"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+
+      <div
+        id="scene6a_achievements"
+        data-composition-id="scene6a_achievements"
+        data-composition-src="compositions/scene6a_achievements.html"
+        data-start="50.8"
+        data-duration="25.55"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+
+      <!-- Track 4: Synchronized Captions (80% title-safe bottom band) -->
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="2.8"
+        data-duration="73.55"
+        data-track-index="4"
+        data-track-kind="captions"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 15;"
+      ></div>
+    </div>
+
+    <script>
+      const mainTl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

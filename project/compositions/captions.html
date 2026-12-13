@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+    .cap-band {
+      position: absolute;
+      left: 260px;
+      top: 905px;
+      width: 1400px;
+      height: 110px;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      max-width: 1200px;
+      text-align: center;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 40px;
+      line-height: 1.18;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.92);
+      background: rgba(17, 18, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 26px;
+      border-radius: 14px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-group em {
+      font-style: normal;
+      color: #ff5a1f;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-wrap" class="clip" data-start="0" data-duration="73.55" data-layout-allow-caption-zone>
+      <div class="cap-band" id="cap-band">
+        <div class="cap-group" id="c1">Hi, this is <em>Tesha</em>,</div>
+        <div class="cap-group" id="c2">NIAT AMET University,</div>
+        <div class="cap-group" id="c3">B.Tech <em>second year</em>.</div>
+        <div class="cap-group" id="c4">Today I started my</div>
+        <div class="cap-group" id="c5"><em>BRAVE challenge</em>, Day 1.</div>
+        <div class="cap-group" id="c6">Today we messaged <em>three</em></div>
+        <div class="cap-group" id="c7">important people for the</div>
+        <div class="cap-group" id="c8"><em>BRAVE podcast</em> initiative,</div>
+        <div class="cap-group" id="c9">for <em>President</em> and</div>
+        <div class="cap-group" id="c10"><em>Podcast Manager</em>.</div>
+        <div class="cap-group" id="c11">Today I started reaching out</div>
+        <div class="cap-group" id="c12">to <em>industry leaders</em> and founders.</div>
+        <div class="cap-group" id="c13">I contacted <em>Mr. Dharanidharan GD</em>,</div>
+        <div class="cap-group" id="c14">Founder of <em>Social Digi</em>,</div>
+        <div class="cap-group" id="c15"><em>Mr. Shikar Thuli</em>,</div>
+        <div class="cap-group" id="c16">Co-founder of <em>Steel AI</em>,</div>
+        <div class="cap-group" id="c17">and Founder of <em>StellarX</em>,</div>
+        <div class="cap-group" id="c18"><em>Kiran Koushik</em> sir.</div>
+        <div class="cap-group" id="c19">I invited three of them</div>
+        <div class="cap-group" id="c20">for a <em>30–40 min podcast</em></div>
+        <div class="cap-group" id="c21">for the students.</div>
+        <div class="cap-group" id="c22">That podcast will be</div>
+        <div class="cap-group" id="c23"><em>knowledgeable</em> and interesting</div>
+        <div class="cap-group" id="c24">for students to gain</div>
+        <div class="cap-group" id="c25"><em>practical knowledge</em></div>
+        <div class="cap-group" id="c26">beyond the classrooms.</div>
+        <div class="cap-group" id="c27">Now I&apos;m waiting for</div>
+        <div class="cap-group" id="c28">their <em>response</em>.</div>
+        <div class="cap-group" id="c29">Let&apos;s see what happens.</div>
+        <div class="cap-group" id="c30">This is just the <em>beginning</em></div>
+        <div class="cap-group" id="c31">of BRAVE <em>Challenge Day 1</em>.</div>
+        <div class="cap-group" id="c32">Let&apos;s see what I&apos;m going</div>
+        <div class="cap-group" id="c33">to do for <em>NIAT AMET</em></div>
+        <div class="cap-group" id="c34">through the <em>BRAVE</em> initiative.</div>
+        <div class="cap-group" id="c35">I hope to work <em>better</em></div>
+        <div class="cap-group" id="c36">than everyone for Day 1.</div>
+        <div class="cap-group" id="c37"><em>Thank you.</em></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#c1", 0.12, 1.15],
+      ["#c2", 1.20, 2.40],
+      ["#c3", 2.45, 3.35],
+      ["#c4", 5.30, 6.20],
+      ["#c5", 6.25, 7.25],
+      ["#c6", 8.40, 9.95],
+      ["#c7", 10.00, 11.40],
+      ["#c8", 11.45, 13.40],
+      ["#c9", 13.45, 15.00],
+      ["#c10", 15.05, 16.90],
+      ["#c11", 16.95, 18.45],
+      ["#c12", 18.50, 20.40],
+      ["#c13", 20.90, 23.40],
+      ["#c14", 23.45, 25.35],
+      ["#c15", 26.80, 28.25],
+      ["#c16", 28.30, 29.85],
+      ["#c17", 30.10, 31.40],
+      ["#c18", 31.45, 32.85],
+      ["#c19", 33.60, 35.10],
+      ["#c20", 35.15, 36.70],
+      ["#c21", 36.75, 38.05],
+      ["#c22", 39.65, 41.30],
+      ["#c23", 41.35, 43.50],
+      ["#c24", 43.55, 45.10],
+      ["#c25", 45.15, 46.65],
+      ["#c26", 46.70, 48.20],
+      ["#c27", 48.25, 49.40],
+      ["#c28", 49.45, 50.45],
+      ["#c29", 50.55, 54.40],
+      ["#c30", 54.45, 56.25],
+      ["#c31", 56.30, 58.15],
+      ["#c32", 58.70, 61.50],
+      ["#c33", 61.55, 64.60],
+      ["#c34", 64.65, 66.85],
+      ["#c35", 66.90, 69.50],
+      ["#c36", 69.55, 71.75],
+      ["#c37", 71.80, 73.35]
+    ];
+    cues.forEach(([sel, start, end]) => {
+      tl.set(sel, { visibility: "visible", opacity: 0 }, start);
+      tl.to(sel, { opacity: 1, duration: 0.1, ease: "power2.out" }, start);
+      tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, end - 0.1);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
+

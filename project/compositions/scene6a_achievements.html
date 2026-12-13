@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+    }
+    .ach-panel {
+      position: absolute;
+      right: 96px;
+      top: 105px;
+      width: 820px;
+      padding: 34px;
+      border-radius: 24px;
+      background: rgba(17, 18, 22, 0.94);
+      border: 1px solid rgba(255, 90, 31, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff5a1f;
+      text-transform: uppercase;
+    }
+    .title {
+      margin-top: 8px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 42px;
+      color: #ffffff;
+    }
+    .hero-photo {
+      margin-top: 18px;
+      width: 100%;
+      height: 310px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 54%;
+    }
+    .photo-cap {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(7, 7, 9, 0.88);
+      border: 1px solid rgba(255, 90, 31, 0.5);
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .sub-photos {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .sub-card {
+      height: 180px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sub-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+    .sub-cap {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(7, 7, 9, 0.85);
+      font-size: 16px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+    /* Minimal corner badge for final monologue */
+    .corner-badge {
+      position: absolute;
+      right: 96px;
+      top: 72px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: rgba(17, 18, 22, 0.9);
+      border: 1px solid rgba(255, 90, 31, 0.5);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.08em;
+    }
+  </style>
+  <div id="root" data-composition-id="scene6a_achievements" data-width="1920" data-height="1080">
+    <!-- Achievements Collage (0.4s - 13.5s local) -->
+    <div id="ach-wrap" class="clip" data-start="0.4" data-duration="13.1" data-layout-allow-overlap>
+      <div id="ach-panel" class="ach-panel">
+        <div class="kicker">PROVEN TRACK RECORD</div>
+        <div class="title">AWARDS &amp; TEAM JOURNEY</div>
+        <div id="ach-hero" class="hero-photo">
+          <img src="assets/img/award.jpg" alt="GenAI Buildathon 1st Runner Up" />
+          <div class="photo-cap">GenAI Buildathon • 1st Runner Up (₹3,00,000)</div>
+        </div>
+        <div class="sub-photos">
+          <div id="sp-1" class="sub-card">
+            <img src="assets/img/auditorium.jpg" alt="Tech Event" />
+            <div class="sub-cap">Tech Summit</div>
+          </div>
+          <div id="sp-2" class="sub-card">
+            <img src="assets/img/collab.jpg" alt="Team Collaboration" />
+            <div class="sub-cap">Collaboration</div>
+          </div>
+          <div id="sp-3" class="sub-card">
+            <img src="assets/img/work.jpg" alt="Product Sprint" />
+            <div class="sub-cap">Product Build</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corner badge for closing monologue (13.6s - 25.4s local) -->
+    <div id="badge-wrap" class="clip" data-start="13.6" data-duration="11.8" data-layout-allow-overlap>
+      <div id="corner-badge" class="corner-badge">NIAT | AMET • BRAVE DAY 01</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ach-panel", { opacity: 0, x: 64 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.45);
+    tl.fromTo("#ach-hero", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0.65);
+    tl.fromTo("#sp-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.95);
+    tl.fromTo("#sp-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 1.12);
+    tl.fromTo("#sp-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 1.29);
+    tl.to("#ach-panel", { opacity: 0, x: 48, duration: 0.28, ease: "power3.in" }, 13.15);
+
+    tl.fromTo("#corner-badge", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 13.70);
+    tl.to("#corner-badge", { opacity: 0, duration: 0.25, ease: "power3.in" }, 25.10);
+
+    window.__timelines["scene6a_achievements"] = tl;
+  </script>
+</template>

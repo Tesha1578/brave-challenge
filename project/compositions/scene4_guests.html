@@ -1,0 +1,133 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+    }
+    .guest-stage {
+      position: absolute;
+      right: 96px;
+      top: 120px;
+      width: 780px;
+      padding: 36px;
+      border-radius: 24px;
+      background: rgba(17, 18, 22, 0.94);
+      border: 1px solid rgba(255, 90, 31, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .stage-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff5a1f;
+      text-transform: uppercase;
+    }
+    .stage-title {
+      margin-top: 8px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 40px;
+      color: #ffffff;
+    }
+    .guest-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .guest-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .guest-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff5a1f 0%, #6366f1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 26px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .guest-info {
+      flex: 1;
+    }
+    .guest-name {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 28px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .guest-role {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #b3b8c4;
+    }
+    .guest-status {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #86efac;
+    }
+  </style>
+  <div id="root" data-composition-id="scene4_guests" data-width="1920" data-height="1080">
+    <div id="guests-wrap" class="clip" data-start="0" data-duration="12.6">
+      <div id="guest-stage" class="guest-stage">
+        <div class="stage-kicker">INDUSTRY LEADERS &amp; FOUNDERS</div>
+        <div class="stage-title">PODCAST OUTREACH</div>
+        <div class="guest-list">
+          <div id="g-1" class="guest-card">
+            <div class="guest-avatar">GD</div>
+            <div class="guest-info">
+              <div class="guest-name">Mr. Dharanidharan GD</div>
+              <div class="guest-role">Founder, Social Digi</div>
+            </div>
+            <div class="guest-status">INVITED</div>
+          </div>
+          <div id="g-2" class="guest-card">
+            <div class="guest-avatar">ST</div>
+            <div class="guest-info">
+              <div class="guest-name">Mr. Shikar Thuli</div>
+              <div class="guest-role">Co-founder, Steel AI</div>
+            </div>
+            <div class="guest-status">INVITED</div>
+          </div>
+          <div id="g-3" class="guest-card">
+            <div class="guest-avatar">KK</div>
+            <div class="guest-info">
+              <div class="guest-name">Kiran Koushik</div>
+              <div class="guest-role">Founder, StellarX</div>
+            </div>
+            <div class="guest-status">INVITED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#guest-stage", { opacity: 0, x: 64 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.02);
+    tl.fromTo("#g-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.15);
+    tl.fromTo("#g-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 5.90);
+    tl.fromTo("#g-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 9.20);
+    tl.to("#guest-stage", { opacity: 0, x: 48, duration: 0.28, ease: "power3.in" }, 12.25);
+    window.__timelines["scene4_guests"] = tl;
+  </script>
+</template>
+
